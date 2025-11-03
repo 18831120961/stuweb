@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wsk.mapper.Selection13Mapper">
+
+    <resultMap id="BaseResultMap" type="com.wsk.pojo.Selection13">
+            <id property="selId" column="sel_id" />
+            <result property="selStuId" column="sel_stu_id" />
+            <result property="selSubjectId" column="sel_subject_id" />
+            <result property="selDate" column="sel_date" />
+            <result property="selScore" column="sel_score" />
+             <association property="selStu" resultMap="com.wsk.mapper.Stu13Mapper.BaseResultMap"></association>
+              <association property="selSubject" resultMap="com.wsk.mapper.Subject13Mapper.BaseResultMap"></association>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        sel_id,sel_stu_id,sel_subject_id,sel_date,sel_score
+    </sql>
+    <insert id="insert">
+        insert into selection_13(sel_stu_id,sel_subject_id) values(#{selStuId},#{selSubjectId})
+    </insert>
+
+    <delete id="del">
+        delete from selection_13 where sel_stu_id= #{selStuId} and sel_subject_id=#{selSubjectId}
+    </delete>
+    <select id="selectAll" resultMap="BaseResultMap">
+          select * from selection_13 left join subject_13 on sel_subject_id=subject_id left join stu_13 on sel_stu_id=stu_id
+    </select>
+</mapper>
